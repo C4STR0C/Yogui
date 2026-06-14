@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges">
+  <!-- Main scarf body wrapped -->
+  <rect x="2" y="4" width="12" height="2" fill="#e74c8b"/>
+  <rect x="3" y="4" width="2" height="2" fill="#c0387a"/>
+  <rect x="7" y="4" width="2" height="2" fill="#c0387a"/>
+  <rect x="11" y="4" width="2" height="2" fill="#c0387a"/>
+  <!-- Stripe detail -->
+  <rect x="2" y="5" width="12" height="1" fill="#ff6ba8"/>
+  <!-- Knot/Loop -->
+  <rect x="6" y="6" width="4" height="3" fill="#e74c8b"/>
+  <rect x="7" y="6" width="2" height="3" fill="#c0387a"/>
+  <!-- Left tail hanging down -->
+  <rect x="3" y="7" width="3" height="1" fill="#e74c8b"/>
+  <rect x="3" y="8" width="2" height="5" fill="#e74c8b"/>
+  <rect x="3" y="8" width="1" height="5" fill="#c0387a"/>
+  <rect x="4" y="12" width="2" height="1" fill="#b0306e"/>
+  <!-- Fringe left -->
+  <rect x="3" y="13" width="1" height="1" fill="#e74c8b"/>
+  <rect x="4" y="13" width="1" height="2" fill="#e74c8b"/>
+  <rect x="5" y="13" width="1" height="1" fill="#c0387a"/>
+  <!-- Right tail hanging -->
+  <rect x="10" y="7" width="3" height="1" fill="#3ac8e7"/>
+  <rect x="11" y="8" width="2" height="5" fill="#3ac8e7"/>
+  <rect x="12" y="8" width="1" height="5" fill="#27b0cf"/>
+  <rect x="10" y="12" width="2" height="1" fill="#1fa0bf"/>
+  <!-- Fringe right -->
+  <rect x="10" y="13" width="1" height="1" fill="#3ac8e7"/>
+  <rect x="11" y="13" width="1" height="2" fill="#3ac8e7"/>
+  <rect x="12" y="13" width="1" height="1" fill="#27b0cf"/>
+  <!-- Dots decoration -->
+  <rect x="5" y="4" width="1" height="1" fill="#ffe066"/>
+  <rect x="9" y="4" width="1" height="1" fill="#ffe066"/>
+  <rect x="13" y="5" width="1" height="1" fill="#ffe066"/>
+</svg>

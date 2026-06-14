@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <title>Yogui 🧸</title>
+  <meta name="description" content="Yogui, tu mascota virtual favorita."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"/>
+</head>
+<body>
+
+  <!-- Ambient particle canvas (behind everything) -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Security Gate Screen -->
+  <div id="gate-screen" class="gate-screen">
+    <div class="gate-card">
+      <div class="gate-bear">🧸</div>
+      <h2>Acceso a Yogui</h2>
+      <p class="gate-q">¿Cuál es la palabra favorita de Yogui?</p>
+      <input type="password" id="gate-input" placeholder="Escribe aquí..." autocomplete="off"/>
+      <button id="gate-submit-btn" class="btn-primary">Entrar</button>
+      <p id="gate-error" class="gate-error" style="display:none;">Respuesta incorrecta. Inténtalo de nuevo 🐾</p>
+    </div>
+  </div>
+
+  <!-- ===== GAME WRAP ===== -->
+  <div class="game-wrap" id="game-wrap" style="display:none;">
+
+    <!-- TOP HUD -->
+    <header class="hud">
+      <div class="hud-coins">
+        <span class="coin-ico">🪙</span>
+        <span id="coin-count">0</span>
+      </div>
+      <div class="hud-time" id="hud-time">Cargando...</div>
+      <button class="hud-gift-btn" id="claim-btn" title="Recompensa diaria">🎁</button>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="stage">
+      <!-- Speech bubble -->
+      <div class="bubble" id="bubble">
+        <p id="dialogue-text">Yogui está despertando...</p>
+      </div>
+
+      <!-- Yogui character stage -->
+      <div class="yogui-wrap" id="yogui-wrap">
+        <div class="yogui-glow"></div>
+        <div id="yogui-slot" class="yogui-slot"></div>
+      </div>
+
+      <!-- Compact status bars -->
+      <div class="stats-row">
+        <div class="stat" title="Hambre">
+          <span class="stat-ico">🍽️</span>
+          <div class="stat-rail"><div class="stat-fill fill-hunger" id="bar-hunger"></div></div>
+        </div>
+        <div class="stat" title="Diversión">
+          <span class="stat-ico">🎮</span>
+          <div class="stat-rail"><div class="stat-fill fill-fun" id="bar-fun"></div></div>
+        </div>
+        <div class="stat" title="Energía">
+          <span class="stat-ico">⚡</span>
+          <div class="stat-rail"><div class="stat-fill fill-energy" id="bar-energy"></div></div>
+        </div>
+        <div class="stat" title="Afecto">
+          <span class="stat-ico">💜</span>
+          <div class="stat-rail"><div class="stat-fill fill-love" id="bar-affection"></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="btm-nav">
+      <button class="nav-btn" id="nav-room" data-panel="room">
+        <span class="nav-ico">🏠</span>
+        <span class="nav-lbl">Cuarto</span>
+      </button>
+      <button class="nav-btn" id="nav-kitchen" data-panel="kitchen">
+        <span class="nav-ico">🍳</span>
+        <span class="nav-lbl">Cocina</span>
+      </button>
+      <button class="nav-btn" id="nav-play" data-panel="play">
+        <span class="nav-ico">🎮</span>
+        <span class="nav-lbl">Juegos</span>
+      </button>
+      <button class="nav-btn" id="nav-shop" data-panel="shop">
+        <span class="nav-ico">🛍️</span>
+        <span class="nav-lbl">Tienda</span>
+      </button>
+      <button class="nav-btn" id="nav-achievements" data-panel="achievements">
+        <span class="nav-ico">🏆</span>
+        <span class="nav-lbl">Logros</span>
+      </button>
+    </nav>
+
+  </div>
+  <!-- /game-wrap -->
+
+  <!-- ===== PANELS OVERLAY ===== -->
+  <div class="overlay" id="overlay">
+    <div class="overlay-bg" id="overlay-bg"></div>
+
+    <!-- ROOM panel (Habitación) -->
+    <div class="panel" id="panel-room">
+      <div class="panel-handle"></div>
+      <div class="panel-hdr">
+        <span>🏠 Habitación de Yogui</span>
+        <button class="panel-close" data-close>✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="room-container" id="room-container">
+          <div class="room-wall">
+            <!-- Cuadros decorativos interactivos -->
+            <div class="room-frame frame-1" id="room-frame-1">🎨</div>
+            <div class="room-frame frame-2" id="room-frame-2">🌟</div>
+          </div>
+          <!-- Cama con Yogui durmiendo -->
+          <div class="room-bed">
+            <div class="bed-pillow"></div>
+            <div class="bed-sheet"></div>
+            <div class="bed-yogui" id="bed-yogui-sprite">🧸</div>
+          </div>
+          <!-- Lámpara y control de Luz -->
+          <div class="room-lamp-wrap">
+            <div class="room-lamp" id="room-lamp">
+              <div class="lamp-shade"></div>
+              <div class="lamp-light" id="lamp-light-glow"></div>
+            </div>
+            <button class="btn-lamp" id="btn-toggle-light">💡 Apagar Luz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KITCHEN panel (Cocina) -->
+    <div class="panel" id="panel-kitchen">
+      <div class="panel-handle"></div>
+      <div class="panel-hdr">
+        <span>🍳 Cocina de Yogui</span>
+        <button class="panel-close" data-close>✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="kitchen-counter">
+          <div class="kitchen-shelf">🥫 Alacena de comida 🥫</div>
+        </div>
+        <div id="kitchen-body"></div>
+      </div>
+    </div>
+
+    <!-- PLAY panel (Hub de Minijuegos) -->
+    <div class="panel" id="panel-play">
+      <div class="panel-handle"></div>
+      <div class="panel-hdr">
+        <span id="play-panel-title">🎮 Jugar con Yogui</span>
+        <button class="panel-close" data-close>✕</button>
+      </div>
+      <div class="panel-body">
+        
+        <!-- Botón para volver al menú de juegos -->
+        <button id="back-to-hub-btn" class="btn-secondary" style="display:none; margin-bottom: 12px; width: 100%;">⬅ Volver a Minijuegos</button>
+
+        <!-- MENU HUB -->
+        <div id="play-hub-menu" class="play-grid">
+          <div class="play-card" data-game="catcher">
+            <div class="play-card-icon">🍉</div>
+            <h3>Atrapa la Merienda</h3>
+            <p>Atrapa las frutas y dulces que caen de la pantalla.</p>
+          </div>
+          <div class="play-card" data-game="flappy">
+            <div class="play-card-icon">🐦</div>
+            <h3>Flappy Bird</h3>
+            <p>Ayuda a Yogui a volar esquivando las tuberías.</p>
+          </div>
+          <div class="play-card" data-game="simon">
+            <div class="play-card-icon">🟢</div>
+            <h3>Simón Dice</h3>
+            <p>Prueba tu memoria repitiendo las secuencias de colores.</p>
+          </div>
+          <div class="play-card" data-game="mandala">
+            <div class="play-card-icon">🎨</div>
+            <h3>Mandala Colorear</h3>
+            <p>Pinta hermosos mandalas y guarda tus diseños.</p>
+          </div>
+        </div>
+
+        <!-- JUEGO 1: CATCHER (Atrapa la merienda) -->
+        <div id="game-catcher-area" style="display:none;">
+          <div class="game-info" id="game-info-txt">¡Toca los snacks antes de que escapen!</div>
+          <button class="btn-primary" id="start-game-btn">▶ Jugar Catcher</button>
+          <div class="game-arena" id="game-arena"></div>
+          <div class="game-result" id="game-result"></div>
+        </div>
+
+        <!-- JUEGO 2: FLAPPY BIRD -->
+        <div id="game-flappy-area" style="display:none;">
+          <div class="game-info" id="flappy-info-txt">Toca o haz click para volar y esquivar tuberías</div>
+          <button class="btn-primary" id="start-flappy-btn">▶ Iniciar Flappy Bird</button>
+          <div class="flappy-container">
+            <canvas id="flappy-canvas" width="360" height="280"></canvas>
+          </div>
+          <div class="game-result" id="flappy-result"></div>
+        </div>
+
+        <!-- JUEGO 3: SIMÓN DICE -->
+        <div id="game-simon-area" style="display:none;">
+          <!-- Log de colores en la parte superior -->
+          <div class="simon-log-bar">
+            <span>Secuencia:</span>
+            <div id="simon-log-dots" class="simon-dots">
+              <!-- Círculos de colores dinámicos -->
+            </div>
+          </div>
+          <div class="simon-board">
+            <button class="simon-btn color-green" id="simon-green" disabled></button>
+            <button class="simon-btn color-red" id="simon-red" disabled></button>
+            <button class="simon-btn color-yellow" id="simon-yellow" disabled></button>
+            <button class="simon-btn color-blue" id="simon-blue" disabled></button>
+          </div>
+          <div class="simon-controls" style="margin-top: 16px; display: flex; gap: 8px;">
+            <button class="btn-primary" id="start-simon-btn" style="margin-bottom: 0;">▶ Jugar</button>
+            <button class="btn-secondary" id="reset-simon-btn" style="width: 50%;">🔄 Reset</button>
+          </div>
+          <div class="game-result" id="simon-result" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- JUEGO 4: MANDALA COLOREAR -->
+        <div id="game-mandala-area" style="display:none;">
+          <div class="game-info">Pinta los sectores del mandala con tu paleta de colores.</div>
+          
+          <div class="mandala-container">
+            <canvas id="mandala-canvas" width="300" height="300"></canvas>
+          </div>
+
+          <!-- Paleta de colores fija -->
+          <div class="mandala-palette">
+            <div class="palette-color active" style="background-color: #ff4757;" data-color="#ff4757"></div>
+            <div class="palette-color" style="background-color: #2ed573;" data-color="#2ed573"></div>
+            <div class="palette-color" style="background-color: #1e90ff;" data-color="#1e90ff"></div>
+            <div class="palette-color" style="background-color: #ffa502;" data-color="#ffa502"></div>
+            <div class="palette-color" style="background-color: #9b59b6;" data-color="#9b59b6"></div>
+            <div class="palette-color" style="background-color: #f1f2f6;" data-color="#f1f2f6"></div>
+            <div class="palette-color" style="background-color: #2f3542;" data-color="#2f3542"></div>
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 12px;">
+            <button class="btn-primary" id="reset-mandala-btn" style="margin-bottom: 0; background: #95a5a6; box-shadow: none;">🔄 Limpiar</button>
+            <button class="btn-primary" id="save-mandala-btn" style="margin-bottom: 0; background: #2ecc71; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);">💾 Guardar Mandala</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SHOP panel -->
+    <div class="panel" id="panel-shop">
+      <div class="panel-handle"></div>
+      <div class="panel-hdr">
+        <span>🛍️ Tienda de Yogui</span>
+        <button class="panel-close" data-close>✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="tab-row">
+          <button class="tab-btn active" data-tab="shop-food">🍔 Comida</button>
+        </div>
+        <div id="shop-food" class="tab-panel item-list"></div>
+      </div>
+    </div>
+
+
+
+    <!-- ACHIEVEMENTS panel (Logros y Misiones) -->
+    <div class="panel" id="panel-achievements">
+      <div class="panel-handle"></div>
+      <div class="panel-hdr">
+        <span>🏆 Logros y Misiones</span>
+        <button class="panel-close" data-close>✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="tab-row">
+          <button class="tab-btn active" data-tab="tab-quests">⭐ Misión Diaria</button>
+          <button class="tab-btn" data-tab="tab-achievements">🏆 Medallero</button>
+        </div>
+        
+        <!-- Pestaña de Misiones -->
+        <div id="tab-quests" class="tab-panel">
+          <div id="quests-body"></div>
+        </div>
+
+        <!-- Pestaña de Logros -->
+        <div id="tab-achievements" class="tab-panel" style="display:none">
+          <div id="achievements-body" class="achievements-list">
+            <!-- Cargado dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
