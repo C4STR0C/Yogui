@@ -48,30 +48,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 500);
     }
 
-    if (localStorage.getItem('yoguiUnlocked') === 'true') {
-        if (gateScreen) gateScreen.style.display = 'none';
-        if (gameWrap) gameWrap.style.display = 'flex';
-    } else {
-        const verifyPassword = () => {
-            const answer = gateInput.value.trim().toLowerCase();
-            if (answer === 'apricity') {
-                localStorage.setItem('yoguiUnlocked', 'true');
-                unlockGame();
-            } else {
-                gateError.style.display = 'block';
-                gateInput.value = '';
-                gateInput.focus();
-                const card = document.querySelector('.gate-card');
-                card.style.animation = 'none';
-                void card.offsetWidth;
-                card.style.animation = 'bear-float 3s ease-in-out infinite, shake 0.4s ease';
-            }
-        };
-        if (gateSubmit) gateSubmit.addEventListener('click', verifyPassword);
-        if (gateInput) gateInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') verifyPassword();
-        });
-    }
+    const verifyPassword = () => {
+        const answer = gateInput.value.trim().toLowerCase();
+        if (answer === 'apricity') {
+            unlockGame();
+        } else if (answer === 'polonia25.') {
+            window.location.href = '/admin';
+        } else {
+            gateError.style.display = 'block';
+            gateInput.value = '';
+            gateInput.focus();
+            const card = document.querySelector('.gate-card');
+            card.style.animation = 'none';
+            void card.offsetWidth;
+            card.style.animation = 'bear-float 3s ease-in-out infinite, shake 0.4s ease';
+        }
+    };
+    if (gateSubmit) gateSubmit.addEventListener('click', verifyPassword);
+    if (gateInput) gateInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyPassword();
+    });
 
     // Canvas Setup
     canvas = document.getElementById('bg-canvas');

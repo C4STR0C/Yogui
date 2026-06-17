@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Yogui</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f1f5f9; margin: 0; padding: 20px; color: #334155; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 24px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        h1 { margin-top: 0; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+        .mood-section { margin-top: 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+        .mood-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 12px; text-transform: capitalize; color: #4f46e5; }
+        .dialogue-item { display: flex; gap: 8px; margin-bottom: 8px; }
+        .dialogue-input { flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+        button { cursor: pointer; border: none; border-radius: 6px; padding: 8px 12px; font-weight: bold; font-size: 0.9rem; transition: background 0.2s; }
+        .btn-remove { background: #ef4444; color: white; }
+        .btn-remove:hover { background: #dc2626; }
+        .btn-add { background: #3b82f6; color: white; margin-top: 8px; }
+        .btn-add:hover { background: #2563eb; }
+        .btn-save { background: #10b981; color: white; font-size: 1.1rem; padding: 12px 24px; width: 100%; margin-top: 32px; }
+        .btn-save:hover { background: #059669; }
+        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 10px 20px; border-radius: 8px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Configuración de Diálogos de Yogui 🧸</h1>
+    <p>Aquí puedes modificar, agregar o eliminar las frases que Yogui dice según su estado de ánimo.</p>
+    
+    <div id="dialogues-container">Cargando...</div>
+
+    <button class="btn-save" id="btn-save">Guardar Todos los Cambios</button>
+</div>
+
+<div class="toast" id="toast">¡Guardado con éxito!</div>
+
+<script>
+    let dialoguesData = {};
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => toast.style.display = 'none', 3000);
+    }
+
+    function renderDialogues() {
+        const container = document.getElementById('dialogues-container');
+        container.innerHTML = '';
+
+        for (const mood in dialoguesData) {
+            const section = document.createElement('div');
+            section.className = 'mood-section';
+            
+            const title = document.createElement('div');
+            title.className = 'mood-title';
+            title.textContent = mood;
+            section.appendChild(title);
+
+            const listDiv = document.createElement('div');
+            
+            dialoguesData[mood].forEach((text, index) => {
+                const item = document.createElement('div');
+                item.className = 'dialogue-item';
+                
+                const input = document.createElement('input');
+                input.className = 'dialogue-input';
+                input.type = 'text';
+                input.value = text;
+                input.onchange = (e) => dialoguesData[mood][index] = e.target.value;
+                
+                const btnRemove = document.createElement('button');
+                btnRemove.className = 'btn-remove';
+                btnRemove.textContent = 'X';
+                btnRemove.onclick = () => {
+                    dialoguesData[mood].splice(index, 1);
+                    renderDialogues();
+                };
+
+                item.appendChild(input);
+                item.appendChild(btnRemove);
+                listDiv.appendChild(item);
+            });
+
+            section.appendChild(listDiv);
+
+            const btnAdd = document.createElement('button');
+            btnAdd.className = 'btn-add';
+            btnAdd.textContent = '+ Agregar Frase';
+            btnAdd.onclick = () => {
+                dialoguesData[mood].push("");
+                renderDialogues();
+            };
+            section.appendChild(btnAdd);
+
+            container.appendChild(section);
+        }
+    }
+
+    fetch('/api/admin/dialogues')
+        .then(res => res.json())
+        .then(data => {
+            dialoguesData = data;
+            renderDialogues();
+        })
+        .catch(err => alert("Error cargando diálogos"));
+
+    document.getElementById('btn-save').addEventListener('click', () => {
+        fetch('/api/admin/dialogues', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dialoguesData)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success) showToast("¡Diálogos actualizados correctamente!");
+        })
+        .catch(err => alert("Error al guardar"));
+    });
+</script>
+
+</body>
+</html>

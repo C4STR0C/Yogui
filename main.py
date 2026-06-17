@@ -1,6 +1,7 @@
 import os
 import datetime
 import random
+import json
 from flask import Flask, jsonify, render_template, request
 
 app = Flask(
@@ -69,38 +70,20 @@ GAME_ITEMS = [
 
 ]
 
-DIALOGUE_LINES = {
-    "happy": [
-        "¡Hola Mai! Qué feliz estoy de verte hoy. 🧸",
-        "Hacemos el mejor equipo del mundo. ¡Hoy será un gran día!",
-        "¡Qué alegría estar contigo! Let's do it!",
-    ],
-    "hungry": [
-        "Mai, mi pancita hace ruido... ¿Me das una arepa? 🥙",
-        "Tengo ganas de comer algo rico, como una samosa. 🥟",
-        "Una hamburguesa me vendría genial ahora mismo. 🍔",
-    ],
-    "sleepy": [
-        "Ya es hora de ir a dormir, Mai. Apaga la tablet y descansa. 💤",
-        "Buenas noches, Mai. Sueña con cosas hermosas.",
-        "Te cuido en tus sueños desde Panamá hasta Los Ángeles. Descansa. ✨",
-    ],
-    "playful": [
-        "¡Tengo mucha energía! Vamos a jugar. 🎮",
-        "¡A ver cuántos snacks logramos atrapar hoy!",
-        "¡Mueve tus deditos! Estoy listo para jugar.",
-    ],
-    "love": [
-        "Te quiero muchísimo, Mai. Eres mi persona favorita. 💜",
-        "Gracias por cuidarme tanto siempre. Te mando un abrazo.",
-        "Aunque estemos lejos, mi corazón de oso está contigo. 🧸",
-    ],
-    "studying": [
-        "¡Shh! Estoy concentrado repasando mis notas para tus clases. 📚",
-        "Mucho éxito en tus clases de la universidad, Mai. ¡Tú puedes!",
-        "¿Hacemos una pausa para estudiar juntos?",
-    ]
-}
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+DIALOGUES_FILE = os.path.join(DATA_DIR, "dialogues.json")
+
+def load_dialogues():
+    try:
+        with open(DIALOGUES_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return {"happy": ["¡Hola Mai!"]}
+
+def save_dialogues(dialogues):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(DIALOGUES_FILE, 'w', encoding='utf-8') as f:
+        json.dump(dialogues, f, ensure_ascii=False, indent=4)
 
 QUESTS = [
     {
@@ -120,6 +103,7 @@ QUESTS = [
 
 
 def choose_dialogue(mood="happy", hour=None, day_count=1):
+    dialogues = load_dialogues()
     if hour is None:
         hour = datetime.datetime.now().hour
     phase = "mañana" if hour < 12 else "tarde" if hour < 18 else "noche"
@@ -131,7 +115,9 @@ def choose_dialogue(mood="happy", hour=None, day_count=1):
         elif phase == "noche":
             mood = "sleepy"
 
-    mood_set = DIALOGUE_LINES.get(mood, DIALOGUE_LINES["happy"])
+    mood_set = dialogues.get(mood, dialogues.get("happy", ["Hola Mai!"]))
+    if not mood_set:
+        mood_set = ["Hola Mai!"]
     base = random.choice(mood_set)
     return base 
 
@@ -143,6 +129,22 @@ def choose_quest(day_count=1):
 @app.route("/")
 def index():
     return render_template("index.html")
+
+@app.route("/admin")
+def admin_page():
+    return render_template("admin.html")
+
+@app.route("/api/admin/dialogues", methods=["GET"])
+def api_get_dialogues():
+    return jsonify(load_dialogues())
+
+@app.route("/api/admin/dialogues", methods=["POST"])
+def api_save_dialogues():
+    payload = request.get_json(silent=True)
+    if payload:
+        save_dialogues(payload)
+        return jsonify({"success": True})
+    return jsonify({"success": False}), 400
 
 
 @app.route("/api/game-config")

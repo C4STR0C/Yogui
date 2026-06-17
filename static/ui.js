@@ -363,7 +363,6 @@ function claimDailyReward() {
 // === ACHIEVEMENTS & QUESTS ===
 const ACHIEVEMENTS_DATA = {
     firstGame: { title: "¡Primer Vuelo!", description: "Completa una partida de minijuego.", badge: "🏆" },
-    lightOut: { title: "A Dormir, Oso", description: "Apaga la luz de la habitación (Legado).", badge: "💤" },
     allStats100: { title: "Perfectamente Cuidado", description: "Logra que todas las estadísticas lleguen al 100%.", badge: "💜" },
     buyItem: { title: "Cliente de Honor", description: "Compra cualquier artículo en la tienda.", badge: "🛍️" },
     mandalaSaved: { title: "Artista Nacional", description: "Colorea y guarda un diseño del Mandala.", badge: "🎨" }
