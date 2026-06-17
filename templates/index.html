@@ -8,9 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="icon" href="data:,">
 </head>
-<body>
+<body class="theme-day">
 
   <!-- Ambient particle canvas (behind everything) -->
   <canvas id="bg-canvas"></canvas>
@@ -76,10 +78,6 @@
 
     <!-- BOTTOM NAV -->
     <nav class="btm-nav">
-      <button class="nav-btn" id="nav-room" data-panel="room">
-        <span class="nav-ico">🏠</span>
-        <span class="nav-lbl">Cuarto</span>
-      </button>
       <button class="nav-btn" id="nav-kitchen" data-panel="kitchen">
         <span class="nav-ico">🍳</span>
         <span class="nav-lbl">Cocina</span>
@@ -104,38 +102,6 @@
   <!-- ===== PANELS OVERLAY ===== -->
   <div class="overlay" id="overlay">
     <div class="overlay-bg" id="overlay-bg"></div>
-
-    <!-- ROOM panel (Habitación) -->
-    <div class="panel" id="panel-room">
-      <div class="panel-handle"></div>
-      <div class="panel-hdr">
-        <span>🏠 Habitación de Yogui</span>
-        <button class="panel-close" data-close>✕</button>
-      </div>
-      <div class="panel-body">
-        <div class="room-container" id="room-container">
-          <div class="room-wall">
-            <!-- Cuadros decorativos interactivos -->
-            <div class="room-frame frame-1" id="room-frame-1">🎨</div>
-            <div class="room-frame frame-2" id="room-frame-2">🌟</div>
-          </div>
-          <!-- Cama con Yogui durmiendo -->
-          <div class="room-bed">
-            <div class="bed-pillow"></div>
-            <div class="bed-sheet"></div>
-            <div class="bed-yogui" id="bed-yogui-sprite">🧸</div>
-          </div>
-          <!-- Lámpara y control de Luz -->
-          <div class="room-lamp-wrap">
-            <div class="room-lamp" id="room-lamp">
-              <div class="lamp-shade"></div>
-              <div class="lamp-light" id="lamp-light-glow"></div>
-            </div>
-            <button class="btn-lamp" id="btn-toggle-light">💡 Apagar Luz</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- KITCHEN panel (Cocina) -->
     <div class="panel" id="panel-kitchen">
@@ -304,6 +270,9 @@
   <!-- Toast notification -->
   <div class="toast" id="toast"></div>
 
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
-</body>
+  <script src="{{ url_for('static', filename='state.js') }}"></script>
+  <script src="{{ url_for('static', filename='yogui.js') }}"></script>
+  <script src="{{ url_for('static', filename='minigames.js') }}"></script>
+  <script src="{{ url_for('static', filename='ui.js') }}"></script>
+  <script src="{{ url_for('static', filename='main.js') }}"></script></body>
 </html>

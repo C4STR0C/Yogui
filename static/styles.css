@@ -3,7 +3,7 @@
    ========================================================================== */
 
 :root {
-    --font-primary: 'Nunito', system-ui, -apple-system, sans-serif;
+    --font-primary: 'VT323', monospace;
     --glass-bg: rgba(255, 255, 255, 0.15);
     --glass-border: rgba(255, 255, 255, 0.25);
     --glass-text: #ffffff;
@@ -35,25 +35,31 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #0f172a;
-    transition: background 1.5s ease;
+    background: url('/static/img/pixel_background.png') no-repeat center center;
+    background-size: cover;
+    image-rendering: pixelated;
+    transition: background-color 1.5s ease;
 }
 
 /* Time of day background themes */
 body.theme-morning {
-    background: linear-gradient(180deg, var(--theme-morning-top) 0%, var(--theme-morning-btm) 100%);
+    background-color: rgba(255, 235, 211, 0.2);
+    background-blend-mode: overlay;
     color: #4c1d95;
 }
 body.theme-day {
-    background: linear-gradient(180deg, var(--theme-day-top) 0%, var(--theme-day-btm) 100%);
+    background-color: rgba(122, 193, 235, 0.1);
+    background-blend-mode: overlay;
     color: #0369a1;
 }
 body.theme-evening {
-    background: linear-gradient(180deg, var(--theme-evening-top) 0%, var(--theme-evening-btm) 100%);
+    background-color: rgba(232, 121, 249, 0.3);
+    background-blend-mode: overlay;
     color: #701a75;
 }
 body.theme-night {
-    background: linear-gradient(180deg, var(--theme-night-top) 0%, var(--theme-night-btm) 100%);
+    background-color: rgba(15, 23, 42, 0.7);
+    background-blend-mode: overlay;
     color: #e2e8f0;
 }
 
@@ -615,34 +621,35 @@ body.theme-night .item-card {
 .btn-primary {
     display: block;
     width: 100%;
-    border: none;
+    border: 4px solid #000000;
     outline: none;
     background: #3b82f6;
     color: white;
-    font-size: 1.05rem;
-    font-weight: 800;
+    font-size: 1.25rem;
+    font-family: var(--font-primary);
     padding: 14px;
-    border-radius: 18px;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    box-shadow: 6px 6px 0px rgba(0,0,0,1);
     margin-bottom: 16px;
-    transition: transform 0.2s;
+    transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .btn-primary:active {
-    transform: scale(0.98);
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0px rgba(0,0,0,1);
 }
 
 .game-arena {
     width: 100%;
     height: 250px;
-    background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
-    border-radius: 20px;
-    border: 2px dashed #3b82f6;
+    background: #000000;
+    border: 4px solid #ffffff;
+    box-shadow: 6px 6px 0px #3b82f6;
     position: relative;
     overflow: hidden;
     margin-bottom: 16px;
     display: none;
+    image-rendering: pixelated;
 }
 body.theme-night .game-arena {
     background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
@@ -1052,29 +1059,31 @@ body.theme-night .room-container {
 }
 
 .play-card {
-    background: rgba(255, 255, 255, 0.8);
-    border: 2px solid rgba(0, 0, 0, 0.05);
-    border-radius: 24px;
+    background: #ffffff;
+    border: 4px solid #000000;
     padding: 16px;
     text-align: center;
     cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s;
+    transition: transform 0.1s, box-shadow 0.1s;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    box-shadow: 6px 6px 0px rgba(0,0,0,1);
+    color: #000000;
 }
 
 body.theme-night .play-card {
-    background: rgba(30, 41, 59, 0.6);
-    border: 2px solid rgba(255, 255, 255, 0.05);
+    background: #1e293b;
+    border: 4px solid #ffffff;
+    color: #ffffff;
+    box-shadow: 6px 6px 0px #ffffff;
 }
 
 .play-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px #3b82f6;
     border-color: #3b82f6;
 }
 
@@ -1106,10 +1115,9 @@ body.theme-night .play-card {
     justify-content: center;
     align-items: center;
     background: #111;
-    border-radius: 20px;
     overflow: hidden;
-    border: 3px solid #333;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    border: 4px solid #ffffff;
+    box-shadow: 6px 6px 0px rgba(0,0,0,1);
 }
 
 #flappy-canvas {
@@ -1165,16 +1173,16 @@ body.theme-night .simon-log-bar {
 }
 
 .simon-btn {
-    border: 4px solid #2c3e50;
+    border: 4px solid #000000;
     outline: none;
-    border-radius: 24px;
     cursor: pointer;
-    transition: filter 0.1s, transform 0.1s, box-shadow 0.1s;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transition: filter 0.1s, transform 0.1s;
+    box-shadow: 6px 6px 0px rgba(0,0,0,1);
 }
 
 .simon-btn:active {
-    transform: scale(0.96);
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0px rgba(0,0,0,1);
 }
 
 .color-green { background-color: #2ed573; }
@@ -1198,10 +1206,9 @@ body.theme-night .simon-log-bar {
     justify-content: center;
     align-items: center;
     background: #ffffff;
-    border-radius: 20px;
     padding: 10px;
-    border: 2px solid rgba(0,0,0,0.08);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px rgba(0,0,0,1);
 }
 
 #mandala-canvas {
@@ -1311,20 +1318,23 @@ body.theme-night .achievement-card {
 .btn-secondary {
     background: rgba(0, 0, 0, 0.05);
     color: inherit;
-    border: none;
+    border: 4px solid #000000;
     outline: none;
-    font-weight: 800;
     padding: 12px;
-    border-radius: 18px;
     cursor: pointer;
-    font-size: 0.95rem;
-    transition: background 0.2s, transform 0.1s;
+    font-family: var(--font-primary);
+    font-size: 1.15rem;
+    box-shadow: 6px 6px 0px rgba(0,0,0,1);
+    transition: transform 0.1s, box-shadow 0.1s;
 }
 body.theme-night .btn-secondary {
     background: rgba(255,255,255,0.08);
+    border-color: #ffffff;
+    box-shadow: 6px 6px 0px #ffffff;
 }
 .btn-secondary:active {
-    transform: scale(0.98);
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0px rgba(0,0,0,1);
 }
 .btn-secondary:hover {
     background: rgba(0, 0, 0, 0.1);
