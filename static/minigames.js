@@ -21,13 +21,7 @@ let mandalaCanvas = null;
 let mandalaCtx = null;
 let mandalaActiveColor = '#ff4757';
 
-const GAME_SNACKS = [
-    '/static/img/Comida/snack_cookie.svg',
-    '/static/img/Comida/snack_donut.svg',
-    '/static/img/Comida/snack_dumpling.svg',
-    '/static/img/Comida/snack_pizza.svg',
-    '/static/img/Comida/snack_lollipop.svg'
-];
+const GAME_SNACKS = ['🍉', '🍔', '🍪', '🍩', '🥟'];
 
 const SIMON_COLORS = ['green', 'red', 'yellow', 'blue'];
 
@@ -41,7 +35,10 @@ function spawnSnack() {
     target.className = 'game-target';
     
     const randomSnack = GAME_SNACKS[Math.floor(Math.random() * GAME_SNACKS.length)];
-    target.innerHTML = `<img src="${randomSnack}" alt="snack">`;
+    target.innerHTML = randomSnack;
+    target.style.fontSize = '38px';
+    target.style.border = 'none';
+    target.style.background = 'transparent';
 
     target.style.top = `${Math.random() * 75 + 5}%`;
     target.style.left = `${Math.random() * 80 + 5}%`;
@@ -211,73 +208,18 @@ function drawFlappyState() {
     flappyCtx.fillStyle = '#70c5ce';
     flappyCtx.fillRect(0, 0, flappyCanvas.width, flappyCanvas.height);
 
-    // Pixel Clouds
-    flappyCtx.fillStyle = 'rgba(255,255,255,0.7)';
-    flappyCtx.fillRect(80, 40, 60, 20);
-    flappyCtx.fillRect(100, 30, 40, 40);
-    flappyCtx.fillRect(120, 50, 40, 20);
-
-    // Pipes (Pixel Art style)
+    // Simple Pipes (Solid color, no borders to save CPU)
+    flappyCtx.fillStyle = '#2ecc71';
     flappyPipes.forEach(pipe => {
-        // Main pipe body
-        flappyCtx.fillStyle = '#2ecc71';
         flappyCtx.fillRect(pipe.x, 0, pipe.width, pipe.topHeight);
         flappyCtx.fillRect(pipe.x, pipe.bottomY, pipe.width, flappyCanvas.height - pipe.bottomY);
-        
-        // Borders
-        flappyCtx.fillStyle = '#000000';
-        // Top pipe border
-        flappyCtx.fillRect(pipe.x - 2, 0, 4, pipe.topHeight); // Left line
-        flappyCtx.fillRect(pipe.x + pipe.width - 2, 0, 4, pipe.topHeight); // Right line
-        flappyCtx.fillRect(pipe.x - 4, pipe.topHeight - 15, pipe.width + 8, 15); // Top Pipe cap black
-        
-        // Pipe Cap Inner Green
-        flappyCtx.fillStyle = '#27ae60';
-        flappyCtx.fillRect(pipe.x - 2, pipe.topHeight - 13, pipe.width + 4, 11);
-
-        // Bottom pipe border
-        flappyCtx.fillStyle = '#000000';
-        flappyCtx.fillRect(pipe.x - 2, pipe.bottomY, 4, flappyCanvas.height - pipe.bottomY);
-        flappyCtx.fillRect(pipe.x + pipe.width - 2, pipe.bottomY, 4, flappyCanvas.height - pipe.bottomY);
-        flappyCtx.fillRect(pipe.x - 4, pipe.bottomY, pipe.width + 8, 15); // Bottom Pipe cap black
-        
-        // Bottom Pipe Cap Inner Green
-        flappyCtx.fillStyle = '#27ae60';
-        flappyCtx.fillRect(pipe.x - 2, pipe.bottomY + 2, pipe.width + 4, 11);
     });
 
-    // 8-bit Bird (Square style)
-    const birdSize = 20; // 20x20 pixel block
-    const bx = flappyBird.x - birdSize / 2;
-    const by = flappyBird.y - birdSize / 2;
-
-    // Bird Border
-    flappyCtx.fillStyle = '#000000';
-    flappyCtx.fillRect(bx - 2, by - 2, birdSize + 4, birdSize + 4);
-
-    // Bird Body
-    flappyCtx.fillStyle = '#f1c40f';
-    flappyCtx.fillRect(bx, by, birdSize, birdSize);
-
-    // Bird Eye
-    flappyCtx.fillStyle = '#ffffff';
-    flappyCtx.fillRect(bx + 10, by + 4, 6, 6);
-    flappyCtx.fillStyle = '#000000';
-    flappyCtx.fillRect(bx + 12, by + 6, 4, 4);
-
-    // Bird Wing
-    flappyCtx.fillStyle = '#ffffff';
-    flappyCtx.fillRect(bx - 6, by + 8, 10, 6);
-    flappyCtx.fillStyle = '#000000';
-    flappyCtx.fillRect(bx - 8, by + 6, 14, 10);
-    flappyCtx.fillStyle = '#ffffff';
-    flappyCtx.fillRect(bx - 6, by + 8, 10, 6);
-    
-    // Beak
-    flappyCtx.fillStyle = '#000000';
-    flappyCtx.fillRect(bx + 16, by + 12, 10, 6);
-    flappyCtx.fillStyle = '#e67e22';
-    flappyCtx.fillRect(bx + 18, by + 14, 8, 4);
+    // Simple Bird (Emoji text)
+    flappyCtx.font = "28px sans-serif";
+    flappyCtx.textAlign = "center";
+    flappyCtx.textBaseline = "middle";
+    flappyCtx.fillText("🧸", flappyBird.x, flappyBird.y);
 }
 
 function gameOverFlappy() {

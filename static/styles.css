@@ -1257,15 +1257,14 @@ body.theme-night .simon-log-bar {
 .color-yellow { background-color: #ffa502; }
 .color-blue { background-color: #1e90ff; }
 
-/* Efecto de iluminado en Simon Says */
+/* Efecto de iluminado en Simon Says (Puro código rápido sin filtros) */
 .simon-btn.active-light {
-    filter: brightness(1.6);
-    transform: scale(1.03);
+    transform: scale(1.05);
 }
-.color-green.active-light { box-shadow: 0 0 25px #2ed573; }
-.color-red.active-light { box-shadow: 0 0 25px #ff4757; }
-.color-yellow.active-light { box-shadow: 0 0 25px #ffa502; }
-.color-blue.active-light { box-shadow: 0 0 25px #1e90ff; }
+.color-green.active-light { background-color: #7bed9f; box-shadow: 0 0 20px #2ed573; }
+.color-red.active-light { background-color: #ff7f90; box-shadow: 0 0 20px #ff4757; }
+.color-yellow.active-light { background-color: #ffc247; box-shadow: 0 0 20px #ffa502; }
+.color-blue.active-light { background-color: #70a1ff; box-shadow: 0 0 20px #1e90ff; }
 
 /* --- JUEGO 4: MANDALA --- */
 .mandala-container {
