@@ -448,6 +448,7 @@ function completeQuest() {
 
 // === PARTICLES & BACKGROUND ===
 let canvas = null, ctx = null, particles = [], animFrameId = null;
+let lastParticleTime = 0;
 
 function getTimePhase(hour) {
     if (hour >= 6 && hour < 12) return 'morning';
@@ -492,8 +493,14 @@ function getParticleColor(phase) {
     return '255, 255, 255';
 }
 
-function updateParticles() {
+function updateParticles(timestamp) {
     if (!canvas || !ctx) return;
+    if (timestamp - lastParticleTime < 50) { // Limit to ~20 fps
+        animFrameId = requestAnimationFrame(updateParticles);
+        return;
+    }
+    lastParticleTime = timestamp;
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const phase = getTimePhase(new Date().getHours());
     particles.forEach(p => {

@@ -8,8 +8,9 @@ app = Flask(
     static_folder="static",
     template_folder="templates",
 )
-app.config["TEMPLATES_AUTO_RELOAD"] = True
-app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
+app.config["TEMPLATES_AUTO_RELOAD"] = False
+# Allow static files to be cached by the browser
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 31536000
 
 def no_cache(response):
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
