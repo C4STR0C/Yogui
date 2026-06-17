@@ -213,22 +213,36 @@ function refreshDialogue() {
 }
 
 // === SHOP & KITCHEN ===
+function getInventoryCounts(type = null) {
+    return state.itemsOwned.reduce((counts, id) => {
+        const item = gameItems.find((entry) => entry.id === id);
+        if (!item || (type && item.type !== type)) return counts;
+        counts[id] = (counts[id] || 0) + 1;
+        return counts;
+    }, {});
+}
+
 function renderShopPanel() {
     const foodList = document.getElementById('shop-food');
     if (!foodList) return;
     foodList.innerHTML = '';
+    const inventoryCounts = getInventoryCounts('food');
 
     gameItems.forEach((item) => {
         if (item.type === 'food') {
             const card = document.createElement('div');
             card.className = 'item-card';
             const canAfford = state.coins >= item.cost;
+            const ownedCount = inventoryCounts[item.id] || 0;
             card.innerHTML = `
                 <img src="/static/${item.sprite}" class="item-sprite" alt="${item.name}">
                 <div class="item-info">
                     <h4>${item.name}</h4>
                     <p>${item.description}</p>
-                    <div class="item-price">${item.cost} Yogui-Coins</div>
+                    <div class="item-meta">
+                        <span class="item-price">${item.cost} Yogui-Coins</span>
+                        <span class="item-count">Tienes ${ownedCount}</span>
+                    </div>
                 </div>
                 <button class="btn-action" ${!canAfford ? 'disabled' : ''}>Comprar</button>
             `;
@@ -266,22 +280,20 @@ function renderKitchenPanel() {
     if (!container) return;
     container.innerHTML = '';
 
-    const ownedFood = state.itemsOwned.filter(id => {
-        const itm = gameItems.find(g => g.id === id);
-        return itm && itm.type === 'food';
-    });
+    const ownedFood = getInventoryCounts('food');
+    const ownedFoodIds = Object.keys(ownedFood);
 
-    if (ownedFood.length === 0) {
+    if (ownedFoodIds.length === 0) {
         container.innerHTML = `
-            <div style="text-align:center; padding: 20px 0;">
+            <div class="empty-state">
                 <p style="margin-bottom:12px;">No tienes comida en tu despensa. Visita la tienda de Yogui.</p>
-                <button class="btn-action" onclick="document.getElementById('nav-shop').click()">Ir a la Tienda 🛍️</button>
+                <button class="btn-action" onclick="document.getElementById('nav-shop').click()">Ir a la Tienda</button>
             </div>
         `;
         return;
     }
 
-    ownedFood.forEach(id => {
+    ownedFoodIds.forEach(id => {
         const item = gameItems.find(itm => itm.id === id);
         if (!item) return;
 
@@ -291,11 +303,12 @@ function renderKitchenPanel() {
             <img src="/static/${item.sprite}" class="item-sprite" alt="${item.name}">
             <div class="item-info">
                 <h4>${item.name}</h4>
-                <p>Consumible dulce y casero.</p>
+                <p>${item.description}</p>
+                <div class="item-count">Cantidad: ${ownedFood[id]}</div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-                <button class="btn-action" style="background:#ea580c">Alimentar</button>
-                <button class="btn-action" style="background:#64748b; font-size:0.75rem; padding:4px 8px;">Regalar (+5 🪙)</button>
+            <div class="item-actions">
+                <button class="btn-action btn-feed">Alimentar</button>
+                <button class="btn-action btn-gift">Regalar (+5)</button>
             </div>
         `;
         const buttons = card.querySelectorAll('button');
