@@ -7,10 +7,86 @@
   <meta name="description" content="Yogui, tu mascota virtual favorita."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   <link rel="icon" href="data:,">
+  <style>
+  /* PREMIUM GLASSMORPHISM OVERRIDES */
+  :root {
+    --font-primary: 'Inter', system-ui, sans-serif;
+    --font-pixel: 'Outfit', sans-serif; /* Override pixel font with modern font */
+  }
+  body {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%) !important;
+  }
+  .game-wrap {
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(35px) !important;
+    -webkit-backdrop-filter: blur(35px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 36px !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255,255,255,0.5) !important;
+  }
+  .btn-primary, .btn-secondary, .play-card, .simon-btn, .mandala-container, .flappy-container {
+    border: 1px solid rgba(255,255,255,0.5) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important;
+    border-radius: 18px !important;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s !important;
+  }
+  .btn-primary:active, .btn-secondary:active, .simon-btn:active {
+    transform: scale(0.94) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+  }
+  .play-card:hover {
+    transform: translateY(-5px) scale(1.02) !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    color: white !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+  }
+  * {
+    image-rendering: auto !important; /* Suavizar imágenes */
+  }
+  .hud-coins, .hud-time {
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+    background: rgba(255, 255, 255, 0.4) !important;
+  }
+  .btm-nav {
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.05) !important;
+    background: rgba(255, 255, 255, 0.4) !important;
+  }
+  .panel {
+    border-radius: 36px 36px 0 0 !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    box-shadow: 0 -20px 60px rgba(0,0,0,0.15) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+  }
+  .room-container {
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08) !important;
+  }
+  .gate-card {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.2) !important;
+  }
+  .gate-card h2 {
+    font-family: 'Outfit', sans-serif !important;
+  }
+  .stat-rail {
+    background: rgba(0,0,0,0.05) !important;
+  }
+  .stat {
+    border: 1px solid rgba(255,255,255,0.5) !important;
+  }
+  </style>
 </head>
 <body class="theme-day">
 
